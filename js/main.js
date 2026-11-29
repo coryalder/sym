@@ -268,6 +268,33 @@
     }, { passive: true });
   }
 
+  /* ---------- Privacy-friendly video facade ---------- */
+  /* Only a poster and a button are on the page initially: no YouTube request, and no
+     YouTube cookies, until a visitor deliberately presses play. */
+  var embeds = doc.querySelectorAll('[data-youtube]');
+  Array.prototype.forEach.call(embeds, function (embed) {
+    var stage = embed.querySelector('.embed__stage');
+    var button = embed.querySelector('[data-embed-play]');
+    if (!stage || !button) return;
+
+    button.addEventListener('click', function () {
+      var id = (embed.getAttribute('data-youtube') || '').trim();
+      if (!id) return;
+
+      var frame = doc.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+        '?autoplay=1&rel=0&modestbranding=1';
+      frame.title = embed.getAttribute('data-title') || 'Video';
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('allowfullscreen', '');
+
+      while (stage.firstChild) stage.removeChild(stage.firstChild);
+      stage.appendChild(frame);
+      embed.classList.add('is-playing');
+      frame.focus && frame.focus();
+    });
+  });
   /* ---------- Footer year ---------- */
   var year = doc.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();

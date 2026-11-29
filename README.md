@@ -15,7 +15,7 @@ with any static server (or double-click `index.html`).
 ├── js/main.js              Nav, scroll reveal, counters, filters, lightbox, mailto inquiry form
 ├── assets/
 │   ├── favicon.svg
-│   ├── img/                Hero (responsive jpg + webp) and the three shop photographs
+│   ├── img/                Hero, video poster (responsive jpg + webp) and the shop photographs
 │   └── work/               Six placeholder "working drawings" for the gallery
 ├── scripts/
 │   ├── build.sh            Assembles the deployable bundle into _site/
@@ -190,6 +190,43 @@ block). To create or tune one, follow the shape of the existing files — for ex
 `assets/work/carrier-flange.svg`: a `<rect>` sheet with the `#coarse` grid pattern, the part
 outline in `#DCE4EE`, centre lines and dimensions in `#F2A104`, callouts in `#6FD3E8`, plus
 notes and a title block in the lower corners. They render at any size because they are vector.
+
+## The shop video
+
+The clip that was embedded in the old site's hero is back, in the **Watch** band between
+Services and Capabilities — implemented as a click-to-load facade:
+
+* the page ships only a poster image (`assets/img/cnc-clip-poster.*`, self-hosted so it does not
+  depend on YouTube and needs no extra DNS lookup) plus a play button;
+* **no request goes to YouTube until a visitor presses play**, so no YouTube cookies or consent
+  banner are involved;
+* on play, `js/main.js` swaps in a `youtube-nocookie.com` iframe with `autoplay=1&rel=0`;
+* with JavaScript disabled the poster stays and a plain "Watch the clip on YouTube" link is
+  offered instead.
+
+The video currently embedded (`OxwzNsYxnEA`, kept because the previous site used it) is
+*“We Turned Our CNC Mill into a Lathe”* by the channel **TITANS of CNC MACHINING** — it is not
+footage of this shop, which the caption under the player says plainly.
+
+To embed your own video, change the ID on the `<figure class="embed">` element and refresh the
+poster from that video's thumbnail:
+
+```html
+<figure class="embed" data-youtube="YOUR_VIDEO_ID" data-title="Title — Author">
+```
+
+```bash
+curl -o assets/img/cnc-clip-poster.jpg https://i.ytimg.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg
+magick assets/img/cnc-clip-poster.jpg -resize 1280x -quality 82 -strip assets/img/cnc-clip-poster.jpg
+magick assets/img/cnc-clip-poster.jpg -resize 800x  -quality 82 -strip assets/img/cnc-clip-poster-800.jpg
+magick assets/img/cnc-clip-poster.jpg -resize 1280x -quality 78 -strip assets/img/cnc-clip-poster.webp
+magick assets/img/cnc-clip-poster.jpg -resize 800x  -quality 78 -strip assets/img/cnc-clip-poster-800.webp
+```
+
+Then update the caption link (`https://www.youtube.com/watch?v=YOUR_VIDEO_ID`), the `alt` text
+and the button's `<span class="sr-only">` label. Hosting the file yourself instead of on YouTube
+is also easy: replace the `.embed__stage` contents with a `<video controls poster="…">` element
+and delete the `data-youtube` attribute so the facade code stays idle.
 
 ## Carried-over content
 
