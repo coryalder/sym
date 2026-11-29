@@ -9,6 +9,10 @@
   --ink-800: #0b0f14;
   --ink-700: #11161d;
   --ink-600: #16202b;   /* matches the inverse logo ground */
+
+  /* Sticky header height. Sized by the brand lockup it has to carry
+     (240px wide artwork = 86px tall); anchor offsets derive from it. */
+  --header-h: 92px;
   --ink-500: #1e2732;
   --line: #29323d;
   --line-soft: #1c242e;
@@ -60,7 +64,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 92px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 
 body {
   margin: 0;
@@ -208,27 +212,22 @@ section { position: relative; }
 
 .site-header__inner {
   display: flex; align-items: center; gap: 1.4rem;
-  min-height: 78px;
+  min-height: var(--header-h);
 }
 
 .brand { display: flex; align-items: center; gap: .8rem; margin-right: auto; }
-/* Header: inverse mark (transparent ground) beside typeset wordmark. The full
-   horizontal lockup would fall under the 220 px brand minimum at header height,
-   so the mark carries the header and the lockup appears in the footer. */
-.brand__mark {
-  height: 48px; width: auto; flex: none; display: block;
+/* Header carries the real horizontal lockup (logo-inverse.svg), not a re-set
+   wordmark, so the brand lettering is identical everywhere it appears.
+   240px of artwork is ~220px of ink — at or above the 220px screen minimum for
+   the horizontal lockup, with clear space from the nav and header edge well
+   past one grid cell. Below 640px that width will not fit, so <picture> swaps
+   in the inverse mark at its own 48px minimum; see the media query at the end
+   of this file. */
+.brand__lockup {
+  width: 240px; height: auto; flex: none; display: block;
   transition: transform .25s var(--ease);
 }
-.brand:hover .brand__mark { transform: translateY(-1px); }
-.brand__text { display: grid; line-height: 1.05; }
-.brand__name {
-  font-family: var(--f-display); font-size: 1.22rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--fog);
-}
-.brand__sub {
-  font-family: var(--f-mono); font-size: .58rem; letter-spacing: .28em;
-  text-transform: uppercase; color: var(--steel-dim);
-}
+.brand:hover .brand__lockup { transform: translateY(-1px); }
 
 .nav { display: flex; align-items: center; gap: .3rem; }
 .nav a {
@@ -282,14 +281,14 @@ section { position: relative; }
   .nav-toggle { display: block; }
   .header-actions .btn { display: none; }
   .nav {
-    position: fixed; inset: 78px 0 auto 0;
+    position: fixed; inset: var(--header-h) 0 auto 0;
     flex-direction: column; align-items: stretch; gap: 0;
     background: rgba(7, 10, 14, .985);
     border-bottom: 1px solid var(--line);
     padding: .6rem var(--gutter) 1.6rem;
     transform: translateY(-120%);
     transition: transform .38s var(--ease);
-    overflow-y: auto; max-height: calc(100dvh - 78px);
+    overflow-y: auto; max-height: calc(100dvh - var(--header-h));
   }
   body.nav-open .nav { transform: translateY(0); }
   .nav a {
@@ -869,4 +868,15 @@ section { position: relative; }
 
   .print-brand { display: block; width: 190px; height: auto; margin: 0 0 18pt; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
+}
+
+/* ---------- Small phone/narrow screens ---------- */
+@media (max-width: 640px) {
+  .header-phone span { display: none; }
+  .header-phone { padding: .5rem .35rem; }
+
+  /* <picture> has swapped in the inverse mark; size it by height so it can never
+     fall below its 48px minimum, and let the header shrink to match. */
+  :root { --header-h: 70px; }
+  .brand__lockup { width: auto; height: 48px; }
 }

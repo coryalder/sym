@@ -35,11 +35,12 @@
 <header class="site-header">
   <div class="container container--wide site-header__inner">
     <a class="brand" href="./index.html" aria-label="Symmetric Machining Ltd. — home">
-      <img class="brand__mark" src="./logo-mark-inverse.svg" alt="" width="178" height="88" decoding="async">
-      <span class="brand__text">
-        <span class="brand__name">Symmetric Machining</span>
-        <span class="brand__sub">Langley BC &middot; Est. 1979</span>
-      </span>
+      <!-- Full inverse lockup on wide screens; the inverse mark below 640px, where the
+           lockup would fall under its 220px minimum. Only one of the two is fetched. -->
+      <picture>
+        <source media="(max-width: 640px)" srcset="./logo-mark-inverse.svg">
+        <img class="brand__lockup" src="./logo-inverse.svg" width="560" height="200" decoding="async" alt="">
+      </picture>
     </a>
     <nav class="nav" id="site-nav" aria-label="Primary">
       <a href="./index.html#services">Services</a>
