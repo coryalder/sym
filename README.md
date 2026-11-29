@@ -209,7 +209,7 @@ be linked straight from email signatures or invoices (`https://…/logo.svg`).
 
 | Asset | Where it is used |
 | --- | --- |
-| `logo-inverse.svg` | **Site header**, 240 px wide (all pages) · **site footer**, 264 px · source of `assets/img/social-card.png` |
+| `logo-inverse.svg` | **Site header**, 240 px wide (all pages) · **site footer**, 280 px · source of `assets/img/social-card.png` |
 | `logo-mark-inverse.svg` | **Site header below 640 px**, 48 px tall, swapped in by `<picture>` |
 | `logo.svg` | Printed output only (`@media print` shows `.print-brand` at the top of a printed page) |
 | `favicon.svg`, `favicon-16/32/48.png` | `<link rel="icon">` — SVG first, PNG sizes as fallback |
@@ -220,26 +220,46 @@ Three deliberate adaptations, all respecting the usage rules in the brand notes:
 
 * **Header sizing.** The header carries the real horizontal lockup rather than a re-set
   wordmark, so the brand lettering is the same artwork everywhere it appears. It renders 240 px
-  of artwork — about 220 px of visible ink at 54 px tall — which is at or above the 220 px screen
-  minimum for the horizontal lockup, with clearance from the nav and header edge far beyond one
-  grid cell. Below 640 px that width no longer fits beside the menu button, so `<picture>` swaps
+  of artwork — about 223 × 45 px of visible ink — which is at or above the 220 px screen minimum
+  for the horizontal lockup, with clearance from the nav and header edge far beyond one grid cell. Below 640 px that width no longer fits beside the menu button, so `<picture>` swaps
   in the inverse *mark* sized by height at its 48 px minimum; only one of the two files is
   fetched. Nothing is ever rendered below its stated minimum, and the grid dots are never small
   enough to mush.
 * **Header surface.** The inverse lockup carries its own `#16202B` ground, so the sticky bar is
   painted that same graphite (`--ink-600`, solid rather than frosted) and the logo sits flush
   with it instead of reading as a lighter rectangle. Header height is a single token,
-  `--header-h` (92 px desktop, 70 px phone), which also drives `scroll-padding-top` and the
-  position of the collapsed nav panel.
+  `--header-h` (78 px desktop, 70 px phone), which also drives `scroll-padding-top` and the
+  position of the collapsed nav panel. A −5 px top margin on the lockup cancels the artwork's own
+  uneven internal margins (50 units of air above the cap line, 24 below the baseline) so the ink
+  sits optically centred in the bar.
 * **Footer clear space.** The lockup sits in a column with far more than one grid cell of
   padding on every side, and a hairline `--line` border that reads as an intentional plate on
-  the `#070a0e` footer rather than a floating rectangle.
+  the `#070a0e` footer rather than a floating rectangle. Printed pages get the primary lockup at
+  220 px.
 
-One consequence worth knowing: the heritage line is 11 units of a 560-unit artwork, so at header
-scale it is roughly 5 px and reads as a hairline texture rather than a sentence — that is inherent
-to the 220 px minimum, and the share card (lockup at 440 px, ~8.6 px type) is where it starts to
-read. If you want it legible in the header, raise `.brand__lockup` width and `--header-h` together
-(the bar grows fast: 300 px of artwork means a ~116 px header).
+One consequence worth knowing: the heritage line is 11 units of a 680-unit artwork, so at header
+scale it is roughly 4 px and reads as a hairline texture rather than a sentence — that is inherent
+to the 220 px minimum, and the share card (~9 px type) is where it starts to read. If you want it
+legible in the header, raise `.brand__lockup` width and `--header-h` together (the bar grows fast:
+300 px of artwork means a ~98 px header).
+
+### Lockup geometry (monogram height)
+
+In `logo.svg` and `logo-inverse.svg` the monogram is scaled to span the whole text stack: its ink
+runs from the cap line of SYMMETRIC (y 49.9) to the baseline of the heritage line (y 176) — 126
+units, which is 126/82 = **1.537×** the mark's local ink height. Consequences, all recorded in a
+comment inside both files:
+
+* the mark is 264.5 units wide (was 146), so the wordmark slid from x 210 to x 328.5 and the
+  canvas widened **560 → 680** (3.4:1); the 32-unit mark/wordmark gap is unchanged;
+* the mark's stroke scales with it, 4 × 1.537 ≈ 6.1 units, which matches the ~5.6-unit stems of
+  the 56 px bold wordmark — the monogram and the lettering now read at one weight;
+* `logo-stacked.svg`, the three `logo-mark*.svg` files and the favicons keep their own
+  proportions: the mark is unchanged, only its size *inside the horizontal lockups*.
+
+The alternative — mark spanning only the two wordmark lines (cap line to MACHINING baseline,
+95.3 units) — is a three-value edit, and the exact `viewBox`, `transform` and `x` numbers for it
+are in the comment at the top of both lockup files.
 
 Colours come from the files themselves: `--brand` is the lockup red `#C8102E`, `--ink-600` is
 the inverse ground `#16202B`, and `--brand-bright` is the inverse bright red `#E14B5A` lifted to
@@ -247,7 +267,16 @@ the inverse ground `#16202B`, and `--brand-bright` is the inverse bright red `#E
 brand values).
 
 The share image is generated, not hand-saved — `python scripts/make-social-card.py` re-composes
-`assets/img/social-card.png` (1200×630) from `logo-inverse.svg` whenever the logo changes.
+`assets/img/social-card.png` (1200×630) from `logo-inverse.svg` whenever the logo changes. It
+measures the lockup's ink box with ImageMagick (`-alpha extract -format "%@"`) rather than
+hard-coding it, so the card stays aligned no matter how the artwork is re-cut. The tracked
+`logo-preview.png` / `logo-inverse-preview.png` sheets are plain renders at 300 px tall — refresh
+them after any geometry change:
+
+```bash
+magick -background white    -density 288 logo.svg         -resize 1020x300 -depth 8 -strip logo-preview.png
+magick -background '#16202b' -density 288 logo-inverse.svg -resize 1020x300 -depth 8 -strip logo-inverse-preview.png
+```
 
 ## The shop video
 

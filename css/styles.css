@@ -10,9 +10,9 @@
   --ink-700: #11161d;
   --ink-600: #16202b;   /* matches the inverse logo ground */
 
-  /* Sticky header height. Sized by the brand lockup it has to carry
-     (240px wide artwork = 86px tall); anchor offsets derive from it. */
-  --header-h: 92px;
+  /* Sticky header height. Sized by the brand lockup it has to carry (240px of
+     680x200 artwork = 70.6px tall); anchor offsets derive from it. */
+  --header-h: 78px;
   --ink-500: #1e2732;
   --line: #29323d;
   --line-soft: #1c242e;
@@ -221,7 +221,10 @@ section { position: relative; }
   min-height: var(--header-h);
 }
 
-.brand { display: flex; align-items: center; gap: .8rem; margin-right: auto; }
+.brand {
+  display: flex; align-items: center; gap: .8rem; margin-right: auto;
+  flex: none;   /* never let flex shrink the lockup below its 240px minimum */
+}
 /* Header carries the real horizontal lockup (logo-inverse.svg), not a re-set
    wordmark, so the brand lettering is identical everywhere it appears.
    240px of artwork is ~220px of ink — at or above the 220px screen minimum for
@@ -229,8 +232,13 @@ section { position: relative; }
    past one grid cell. Below 640px that width will not fit, so <picture> swaps
    in the inverse mark at its own 48px minimum; see the media query at the end
    of this file. */
+/* 240px of 680x200 artwork = 223 x 45 px of ink: at or above the 220px screen
+   minimum for the horizontal lockup, mark included (it now spans the text stack).
+   The negative top margin lifts the ink by half the lockup's internal margin
+   imbalance so the lettering sits optically centred in the bar. */
 .brand__lockup {
   width: 240px; height: auto; flex: none; display: block;
+  margin: -5px 0 5px;
   transition: transform .25s var(--ease);
 }
 .brand:hover .brand__lockup { transform: translateY(-1px); }
@@ -798,11 +806,11 @@ section { position: relative; }
 .site-footer a { color: var(--steel); font-size: .95rem; }
 .site-footer a:hover { color: var(--brand); }
 .footer-brand p { color: var(--steel-dim); font-size: .93rem; margin-top: 1.1rem; max-width: 34ch; }
-/* Full inverse lockup, 264px wide — above the 220px screen minimum for the
+/* Full inverse lockup, 280px wide — above the 220px screen minimum for the
    horizontal lockup, with clear space well over one grid cell. */
 .brand--lockup { display: block; width: fit-content; }
 .brand--lockup img {
-  width: 264px; height: auto; display: block;
+  width: 280px; height: auto; display: block;
   border: 1px solid var(--line);
   transition: border-color .25s var(--ease);
 }
@@ -872,7 +880,7 @@ section { position: relative; }
   .grid--3, .grid--2, .process__list, .industries__list, .contact__inner,
   .capabilities__inner, .specs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 
-  .print-brand { display: block; width: 190px; height: auto; margin: 0 0 18pt; }
+  .print-brand { display: block; width: 220px; height: auto; margin: 0 0 18pt; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
 }
 
