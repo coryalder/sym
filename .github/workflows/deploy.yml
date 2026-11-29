@@ -21,9 +21,9 @@ jobs:
     name: Validate site
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -38,11 +38,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
+      # Action majors below are all Node 24 builds, and they are meant to move together.
+      #
+      # The deploy previously failed on the last step with:
+      #   Error: No artifacts named "github-pages" were found for this workflow run.
+      # The upload step had succeeded and the artifact was attached to the run - deploy-pages
+      # v4 ships an artifact client that predates GitHub's artifact-storage move, so it looked
+      # where the artifact no longer lives. v5 reads it from the current store.
+      #
+      # upload-pages-artifact v5 is a composite that pins a Node 24 upload-artifact of its
+      # own, which is why actions/upload-artifact@v4 no longer shows up in the Node 20
+      # deprecation notice.
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # configure-pages reports where Pages will serve the site from; SITE_URL can be
       # overridden with a repository Actions variable of the same name
@@ -59,10 +70,10 @@ jobs:
         run: python scripts/check-site.py _site
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
