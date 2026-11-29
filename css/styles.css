@@ -699,8 +699,14 @@ section { position: relative; }
 .info-list li { display: grid; grid-template-columns: 46px 1fr; gap: 1rem; align-items: start; }
 .info-list .ico {
   width: 46px; height: 46px; display: grid; place-items: center;
-  background: var(--paper-ink); color: var(--brand); border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid rgba(16, 21, 27, .14);
+  color: var(--brand-deep);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 14px -12px rgba(16, 21, 27, .6);
+  transition: background .25s var(--ease), border-color .25s var(--ease);
 }
+.info-list li:hover .ico { background: #fff; border-color: var(--brand); }
 .info-list h4 { font-size: 1.05rem; margin-bottom: .25rem; letter-spacing: .08em; }
 .info-list p, .info-list a { color: var(--paper-steel); font-size: .97rem; margin: 0; }
 .info-list a:hover { color: var(--brand-deep); }
