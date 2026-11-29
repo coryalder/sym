@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100" font-family="'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+ <stop offset="0" stop-color="#141A22"/><stop offset="1" stop-color="#0A0D12"/>
+</linearGradient>
+<pattern id="fine" width="20" height="20" patternUnits="userSpaceOnUse">
+ <path d="M20 0H0V20" fill="none" stroke="#1E2732" stroke-width="0.6"/>
+</pattern>
+<pattern id="coarse" width="100" height="100" patternUnits="userSpaceOnUse">
+ <rect width="100" height="100" fill="url(#fine)"/>
+ <path d="M100 0H0V100" fill="none" stroke="#2B3745" stroke-width="0.9"/>
+</pattern>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+ <line x1="0" y1="0" x2="0" y2="12" stroke="#93A3B8" stroke-width="1" opacity="0.55"/>
+</pattern>
+<pattern id="hatchA" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+ <line x1="0" y1="0" x2="0" y2="10" stroke="#F2A104" stroke-width="1" opacity="0.5"/>
+</pattern>
+<marker id="arw" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+ <path d="M0 0 L10 4 L0 8 z" fill="#F2A104"/>
+</marker>
+<marker id="arwS" markerWidth="12" markerHeight="12" refX="0" refY="4" orient="auto">
+ <path d="M10 0 L0 4 L10 8 z" fill="#F2A104"/>
+</marker>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+ <feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<rect width="1600" height="1100" fill="url(#bg)"/>
+<rect width="1600" height="1100" fill="url(#coarse)" opacity="0.75"/>
+<rect x="56" y="56" width="1488" height="988" fill="none" stroke="#3A4757" stroke-width="2"/>
+<rect x="66" y="66" width="1468" height="968" fill="none" stroke="#3A4757" stroke-width="0.7" opacity="0.6"/>
+<text x="74" y="38" fill="#93A3B8" font-size="17" letter-spacing="3">WORKING DRAWING — REF SM-6673</text>
+<text x="1526" y="38" fill="#F2A104" font-size="17" letter-spacing="4" text-anchor="end">SYMMETRIC MACHINING LTD. — LANGLEY BC</text>
+<g>
+ <text x="78" y="108" fill="#DCE4EE" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-size="42" font-weight="600" letter-spacing="2">MARINE SHAFT BRACKET WELDMENT</text>
+ <line x1="78" y1="124" x2="276" y2="124" stroke="#F2A104" stroke-width="3"/>
+</g><path d="M300 320 h300 v180 h420 v70 h-420 v180 h-300 v-180 h-140 v-70 h140 z" fill="url(#hatch)" stroke="#DCE4EE" stroke-width="2.4"/><circle cx="420" cy="420" r="26" fill="#141A22" stroke="#DCE4EE" stroke-width="1.8"/><circle cx="420" cy="620" r="26" fill="#141A22" stroke="#DCE4EE" stroke-width="1.8"/><circle cx="820" cy="460" r="26" fill="#141A22" stroke="#DCE4EE" stroke-width="1.8"/><circle cx="820" cy="560" r="26" fill="#141A22" stroke="#DCE4EE" stroke-width="1.8"/><circle cx="1010" cy="465" r="26" fill="#141A22" stroke="#DCE4EE" stroke-width="1.8"/><circle cx="1010" cy="555" r="26" fill="#141A22" stroke="#DCE4EE" stroke-width="1.8"/><path d="M600 500 h120" stroke="#93A3B8" stroke-width="1" stroke-dasharray="6 5"/><line x1="300" y1="320" x2="1020" y2="320" stroke="#93A3B8" stroke-width="1" stroke-dasharray="14 6" opacity="0.6"/><g stroke="#F2A104" stroke-width="1.2" fill="none"><line x1="300" y1="800" x2="1020" y2="800" marker-start="url(#arwS)" marker-end="url(#arw)"/><line x1="300" y1="791" x2="300" y2="809"/><line x1="1020" y1="791" x2="1020" y2="809"/></g><text x="660.0" y="788" fill="#F2A104" font-size="17" text-anchor="middle">720.00  OVERALL</text><g stroke="#F2A104" stroke-width="1.2" fill="none"><line x1="240" y1="320" x2="240" y2="680" marker-start="url(#arwS)" marker-end="url(#arw)"/><line x1="231" y1="320" x2="249" y2="320"/><line x1="231" y1="680" x2="249" y2="680"/></g><text x="226" y="500.0" fill="#F2A104" font-size="17" text-anchor="middle" transform="rotate(-90 226 500.0)">360.00</text><g><line x1="420" y1="420" x2="300" y2="240" stroke="#6FD3E8" stroke-width="1"/><circle cx="420" cy="420" r="4" fill="#6FD3E8"/><line x1="300" y1="240" x2="578" y2="240" stroke="#6FD3E8" stroke-width="1"/><text x="309" y="231" fill="#6FD3E8" font-size="16">6 × Ø 52 HARDENED BUSHINGS</text></g><g><line x1="880" y1="320" x2="940" y2="230" stroke="#6FD3E8" stroke-width="1"/><circle cx="880" cy="320" r="4" fill="#6FD3E8"/><line x1="940" y1="230" x2="1208" y2="230" stroke="#6FD3E8" stroke-width="1"/><text x="949" y="221" fill="#6FD3E8" font-size="16">6 mm FILLET WELD ALL ARND</text></g><g stroke="#6FD3E8" stroke-width="1.2" fill="none"><line x1="1080" y1="250" x2="1250" y2="250"/><line x1="1080" y1="250" x2="1080" y2="300"/><path d="M1080 250 l26 -16 l26 16" fill="none"/></g><text x="1140" y="238" fill="#6FD3E8" font-size="16">△ 6 mm</text><g><text x="80" y="904" fill="#93A3B8" font-size="16">NOTES:</text><text x="80" y="930" fill="#93A3B8" font-size="16"> 1. WELD PER AWS D1.1, BT 2 VISUAL + PT.</text><text x="80" y="956" fill="#93A3B8" font-size="16"> 2. STRESS RELIEVE BEFORE MACHINE.</text><text x="80" y="982" fill="#93A3B8" font-size="16"> 3. MACHINE DATUM A &amp; B IN ONE SETUP.</text><text x="80" y="1008" fill="#93A3B8" font-size="16"> 4. HOT-DIP GALVANIZE AFTER MACHINING.</text></g><g><rect x="974" y="852" width="560" height="182" fill="#0A0D12" fill-opacity="0.88" stroke="#3A4757" stroke-width="1.5"/><line x1="974" y1="858" x2="1534" y2="858" stroke="#3A4757" stroke-width="0.6" opacity="0.7"/><text x="992" y="879" fill="#93A3B8" font-size="15" letter-spacing="1.5">MATERIAL</text><text x="1516" y="879" fill="#DCE4EE" font-size="16" text-anchor="end">SR-450 / A36</text><line x1="974" y1="889" x2="1534" y2="889" stroke="#3A4757" stroke-width="0.6" opacity="0.7"/><text x="992" y="910" fill="#93A3B8" font-size="15" letter-spacing="1.5">QTY / RUN</text><text x="1516" y="910" fill="#DCE4EE" font-size="16" text-anchor="end">24 sets</text><line x1="974" y1="920" x2="1534" y2="920" stroke="#3A4757" stroke-width="0.6" opacity="0.7"/><text x="992" y="941" fill="#93A3B8" font-size="15" letter-spacing="1.5">SCALE</text><text x="1516" y="941" fill="#DCE4EE" font-size="16" text-anchor="end">1:2</text><line x1="974" y1="951" x2="1534" y2="951" stroke="#3A4757" stroke-width="0.6" opacity="0.7"/><text x="992" y="972" fill="#93A3B8" font-size="15" letter-spacing="1.5">TOL ± 0.05 mm  |  Ra 1.6</text><line x1="974" y1="982" x2="1534" y2="982" stroke="#3A4757" stroke-width="0.6" opacity="0.7"/><text x="992" y="1003" fill="#93A3B8" font-size="15" letter-spacing="1.5">DWG No. / REV</text><text x="1516" y="1003" fill="#DCE4EE" font-size="16" text-anchor="end">SM-6673 · REV C</text><rect x="974" y="852" width="6" height="182" fill="#F2A104"/><text x="950" y="1028" fill="#3A4757" font-size="14" letter-spacing="2" text-anchor="end">PLACEHOLDER RENDER — NOT FOR MANUFACTURE</text></g>
+</svg>
