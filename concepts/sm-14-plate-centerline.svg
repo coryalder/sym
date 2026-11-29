@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <!-- 14 · Machined plates with drafting centerlines -->
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <polyline points="75,50 35,50 35,100 75,100 75,150 35,150" stroke="#22303F" stroke-width="17"/>
-    <polyline points="105,150 105,50 137.5,100 170,50 170,150" stroke="#22303F" stroke-width="17"/>
-    <polyline points="75,50 35,50 35,100 75,100 75,150 35,150" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="9 3 2 3"/>
-    <polyline points="105,150 105,50 137.5,100 170,50 170,150" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="9 3 2 3"/>
-  </g>
-</svg>

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <!-- 13 · Reflection in a machined surface: SM + mirrored ghost below -->
-  <g font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="900" text-anchor="middle">
-    <text x="100" y="112" fill="#22303F">SM</text>
-    <text x="100" y="112" fill="#22303F" opacity="0.22" transform="translate(0,228) scale(1,-1)">SM</text>
-  </g>
-  <line x1="30" y1="116" x2="170" y2="116" stroke="#C8102E" stroke-width="3"/>
-</svg>

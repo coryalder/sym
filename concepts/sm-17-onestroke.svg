@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <!-- 17 · One-stroke SM: single continuous tool path, no lift -->
-  <polyline points="40,50 85,50 40,100 85,100 40,150 85,150 110,150 110,55 137.5,102 165,55 165,150"
-            fill="none" stroke="#22303F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="40" cy="50" r="5.5" fill="#C8102E"/>
-  <rect x="161" y="146" width="8" height="8" transform="rotate(45 165 150)" fill="#C8102E"/>
-</svg>
