@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" role="img" aria-label="Symmetric Machining logo">
+  <title>Symmetric Machining Ltd. — Precision CNC &amp; Manual Machining, Est. 1979</title>
+
+  <!--
+    Symmetric Machining — modernized logo (2026)
+    Based on the original isometric "SM" monogram, redrawn on a clean
+    geometric grid. Graphite + industrial red palette.
+  -->
+
+  <defs>
+    <style>
+      .word  { font-family: Arial, Helvetica, sans-serif; }
+      .bold  { font-weight: 800; }
+      .light { font-weight: 400; }
+    </style>
+  </defs>
+
+  <!-- ================= Monogram: isometric S + M ================= -->
+  <g transform="translate(42,68)" fill="none" stroke-width="16"
+     stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt">
+    <!-- S : zig-zag of horizontals and 60-degree diagonals (isometric feel) -->
+    <path d="M 100,10 L 40,10 L 20,50 L 80,50 L 60,90 L 0,90" stroke="#C8102E"/>
+    <!-- M : mirrored diagonals — symmetry -->
+    <path d="M 124,90 L 124,0 L 169,55 L 214,0 L 214,90" stroke="#22303F"/>
+  </g>
+
+  <!-- ================= Wordmark ================= -->
+  <g class="word">
+    <text x="290" y="102" class="bold"      font-size="62" textLength="350" lengthAdjust="spacing" fill="#22303F">SYMMETRIC</text>
+    <text x="290" y="164" class="light"     font-size="62" textLength="350" lengthAdjust="spacing" fill="#C8102E">MACHINING</text>
+    <line x1="290" y1="184" x2="640" y2="184" stroke="#22303F" stroke-width="2"/>
+    <text x="290" y="204" class="light" font-size="11.5" textLength="350" lengthAdjust="spacing" fill="#5B6B79">PRECISION CNC &amp; MANUAL MACHINING &#183; EST. 1979</text>
+  </g>
+</svg>
