@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 07 · Drafting dimension lines with arrows -->
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,0 L 10,5 L 0,10 z" fill="#22303F"/>
+    </marker>
+  </defs>
+  <polyline points="40,50 95,50 40,100 95,100 40,150 95,150" fill="none" stroke="#C8102E" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="110,150 110,50 140,95 170,50 170,150" fill="none" stroke="#22303F" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="none" stroke="#22303F" stroke-width="1.5">
+    <line x1="40" y1="165" x2="170" y2="165" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <line x1="40" y1="155" x2="40" y2="170"/><line x1="170" y1="155" x2="170" y2="170"/>
+    <line x1="25" y1="50" x2="25" y2="150" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <line x1="30" y1="50" x2="15" y2="50"/><line x1="30" y1="150" x2="15" y2="150"/>
+  </g>
+  <circle cx="40" cy="50" r="2.5" fill="#C8102E"/><circle cx="95" cy="150" r="2.5" fill="#C8102E"/>
+  <circle cx="110" cy="50" r="2.5" fill="#22303F"/><circle cx="170" cy="150" r="2.5" fill="#22303F"/>
+</svg>

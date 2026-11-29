@@ -12,14 +12,18 @@
 <meta property="og:site_name" content="Symmetric Machining Ltd.">
 <meta property="og:title" content="Symmetric Machining Ltd. — Precision CNC &amp; Manual Machining">
 <meta property="og:description" content="Custom machined parts to tight tolerances. Serving forestry, oil &amp; gas and marine manufacturers since 1979.">
-<meta property="og:image" content="https://symmetricmachining.ca/assets/img/hero-tools-1600.jpg">
+<meta property="og:image" content="https://symmetricmachining.ca/assets/img/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Symmetric Machining Ltd. — Precision CNC &amp; Manual Machining">
 <meta name="twitter:description" content="Custom machined parts to tight tolerances for forestry, oil &amp; gas and marine manufacturers since 1979.">
-<meta name="twitter:image" content="https://symmetricmachining.ca/assets/img/hero-tools-1600.jpg">
+<meta name="twitter:image" content="https://symmetricmachining.ca/assets/img/social-card.png">
 <meta property="og:url" content="https://symmetricmachining.ca/">
 
-<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -54,7 +58,7 @@
 <header class="site-header">
   <div class="container container--wide site-header__inner">
     <a class="brand" href="./index.html" aria-label="Symmetric Machining Ltd. — home">
-      <span class="brand__mark" aria-hidden="true"><svg viewBox="-12 -12 240 116" fill="none" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="8"><path class="mono-s" d="M100 10 L40 10 L20 50 L80 50 L60 90 L0 90"/><path class="mono-m" d="M124 90 L124 0 L169 55 L214 0 L214 90"/></svg></span>
+      <img class="brand__mark" src="./logo-mark-inverse.svg" alt="" width="178" height="88" decoding="async">
       <span class="brand__text">
         <span class="brand__name">Symmetric Machining</span>
         <span class="brand__sub">Langley BC &middot; Est. 1979</span>
@@ -85,6 +89,9 @@
 </header>
 
 <main id="main">
+  <!-- Printed output carries the primary lockup on its light ground;
+       it is display:none on screen. See @media print in css/styles.css. -->
+  <img class="print-brand" src="./logo.svg" width="560" height="200" alt="Symmetric Machining Ltd. — Precision CNC and Manual Machining, established 1979">
 
 <!-- ============================ HERO ============================ -->
 <section class="hero">
@@ -618,12 +625,9 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="./index.html">
-          <span class="brand__mark" aria-hidden="true"><svg viewBox="-12 -12 240 116" fill="none" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="8"><path class="mono-s" d="M100 10 L40 10 L20 50 L80 50 L60 90 L0 90"/><path class="mono-m" d="M124 90 L124 0 L169 55 L214 0 L214 90"/></svg></span>
-          <span class="brand__text">
-            <span class="brand__name">Symmetric Machining</span>
-            <span class="brand__sub">Precision machining since 1979</span>
-          </span>
+        <a class="brand brand--lockup" href="./index.html" aria-label="Symmetric Machining Ltd. — home">
+          <img src="./logo-inverse.svg" width="560" height="200" loading="lazy" decoding="async"
+               alt="Symmetric Machining Ltd. — Precision CNC and Manual Machining, established 1979">
         </a>
         <p>Custom CNC and manual machined parts for forestry, oil and gas, and marine manufacturers.</p>
       </div>

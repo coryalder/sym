@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 05 · Hex nut badge -->
+  <polygon points="100,15 173.6,57.5 173.6,142.5 100,185 26.4,142.5 26.4,57.5" fill="none" stroke="#22303F" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#8A97A5" stroke-width="2"/>
+  <text x="100" y="117" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#C8102E">SM</text>
+</svg>

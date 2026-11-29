@@ -49,6 +49,14 @@ rm -rf "$out"
 mkdir -p "$out"
 
 pages=(index.html gallery.html 404.html robots.txt sitemap.xml .nojekyll)
+
+# Brand assets referenced by the pages: inverse mark in the header, inverse lockup
+# in the footer, and the favicon set. Source files live in the repository root;
+# the concept sheets and *-preview.png files are internal and stay out of the bundle.
+brand=(logo.svg logo-inverse.svg logo-stacked.svg
+       logo-mark.svg logo-mark-inverse.svg logo-mark-onecolor.svg
+       favicon.svg favicon-16.png favicon-32.png favicon-48.png apple-touch-icon.png)
+
 dirs=(css js assets)
 
 for f in "${pages[@]}"; do
@@ -56,6 +64,15 @@ for f in "${pages[@]}"; do
     cp "$root/$f" "$out/"
   else
     echo "build: required file '$f' is missing" >&2
+    exit 1
+  fi
+done
+
+for f in "${brand[@]}"; do
+  if [[ -f "$root/$f" ]]; then
+    cp "$root/$f" "$out/"
+  else
+    echo "build: required brand asset '$f' is missing" >&2
     exit 1
   fi
 done

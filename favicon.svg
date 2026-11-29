@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Symmetric Machining favicon">
+  <title>Symmetric Machining favicon</title>
+  <!-- Simplified mark for very small sizes: no faint grid dots, heavier strokes -->
+  <g transform="translate(-6,25)">
+    <polyline points="97,60 25,60 25,96 97,96 97,132 25,132" fill="none" stroke="#C8102E" stroke-width="7" stroke-linejoin="round"/>
+    <polyline points="115,132 115,60 151,96 187,60 187,132" fill="none" stroke="#22303F" stroke-width="7" stroke-linejoin="round"/>
+    <g fill="#C8102E">
+      <circle cx="97" cy="60" r="8"/><circle cx="25" cy="60" r="8"/><circle cx="25" cy="96" r="8"/><circle cx="97" cy="96" r="8"/><circle cx="97" cy="132" r="8"/><circle cx="25" cy="132" r="8"/>
+    </g>
+    <g fill="#22303F">
+      <circle cx="115" cy="132" r="8"/><circle cx="115" cy="60" r="8"/><circle cx="151" cy="96" r="8"/><circle cx="187" cy="60" r="8"/><circle cx="187" cy="132" r="8"/>
+    </g>
+  </g>
+</svg>

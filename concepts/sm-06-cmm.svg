@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 06 · CMM / inspection point grid -->
+  <g fill="#C3CCD5">
+    <g>
+      <!-- background grid dots -->
+      <g>
+        <circle cx="25" cy="60" r="2"/><circle cx="43" cy="60" r="2"/><circle cx="61" cy="60" r="2"/><circle cx="79" cy="60" r="2"/><circle cx="97" cy="60" r="2"/>
+        <circle cx="25" cy="78" r="2"/><circle cx="43" cy="78" r="2"/><circle cx="61" cy="78" r="2"/><circle cx="79" cy="78" r="2"/><circle cx="97" cy="78" r="2"/>
+        <circle cx="25" cy="96" r="2"/><circle cx="43" cy="96" r="2"/><circle cx="61" cy="96" r="2"/><circle cx="79" cy="96" r="2"/><circle cx="97" cy="96" r="2"/>
+        <circle cx="25" cy="114" r="2"/><circle cx="43" cy="114" r="2"/><circle cx="61" cy="114" r="2"/><circle cx="79" cy="114" r="2"/><circle cx="97" cy="114" r="2"/>
+        <circle cx="25" cy="132" r="2"/><circle cx="43" cy="132" r="2"/><circle cx="61" cy="132" r="2"/><circle cx="79" cy="132" r="2"/><circle cx="97" cy="132" r="2"/>
+      </g>
+      <g>
+        <circle cx="115" cy="60" r="2"/><circle cx="133" cy="60" r="2"/><circle cx="151" cy="60" r="2"/><circle cx="169" cy="60" r="2"/><circle cx="187" cy="60" r="2"/>
+        <circle cx="115" cy="78" r="2"/><circle cx="133" cy="78" r="2"/><circle cx="151" cy="78" r="2"/><circle cx="169" cy="78" r="2"/><circle cx="187" cy="78" r="2"/>
+        <circle cx="115" cy="96" r="2"/><circle cx="133" cy="96" r="2"/><circle cx="151" cy="96" r="2"/><circle cx="169" cy="96" r="2"/><circle cx="187" cy="96" r="2"/>
+        <circle cx="115" cy="114" r="2"/><circle cx="133" cy="114" r="2"/><circle cx="151" cy="114" r="2"/><circle cx="169" cy="114" r="2"/><circle cx="187" cy="114" r="2"/>
+        <circle cx="115" cy="132" r="2"/><circle cx="133" cy="132" r="2"/><circle cx="151" cy="132" r="2"/><circle cx="169" cy="132" r="2"/><circle cx="187" cy="132" r="2"/>
+      </g>
+    </g>
+  </g>
+  <!-- S -->
+  <g fill="#C8102E">
+    <circle cx="25" cy="60" r="6"/><circle cx="43" cy="60" r="6"/><circle cx="61" cy="60" r="6"/><circle cx="79" cy="60" r="6"/><circle cx="97" cy="60" r="6"/>
+    <circle cx="25" cy="78" r="6"/>
+    <circle cx="25" cy="96" r="6"/><circle cx="43" cy="96" r="6"/><circle cx="61" cy="96" r="6"/><circle cx="79" cy="96" r="6"/><circle cx="97" cy="96" r="6"/>
+    <circle cx="97" cy="114" r="6"/>
+    <circle cx="25" cy="132" r="6"/><circle cx="43" cy="132" r="6"/><circle cx="61" cy="132" r="6"/><circle cx="79" cy="132" r="6"/><circle cx="97" cy="132" r="6"/>
+  </g>
+  <!-- M -->
+  <g fill="#22303F">
+    <circle cx="115" cy="60" r="6"/><circle cx="187" cy="60" r="6"/>
+    <circle cx="115" cy="78" r="6"/><circle cx="133" cy="78" r="6"/><circle cx="169" cy="78" r="6"/><circle cx="187" cy="78" r="6"/>
+    <circle cx="115" cy="96" r="6"/><circle cx="151" cy="96" r="6"/><circle cx="187" cy="96" r="6"/>
+    <circle cx="115" cy="114" r="6"/><circle cx="187" cy="114" r="6"/>
+    <circle cx="115" cy="132" r="6"/><circle cx="187" cy="132" r="6"/>
+  </g>
+</svg>

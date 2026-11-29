@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 12 · Symmetric lockup: S · M · mirrored S around a real center M -->
+  <g fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <polyline points="60,55 25,55 25,100 60,100 60,145 25,145" stroke="#22303F"/>
+    <polyline points="140,55 175,55 175,100 140,100 140,145 175,145" stroke="#22303F"/>
+    <polyline points="85,145 85,55 100,95 115,55 115,145" stroke="#C8102E"/>
+  </g>
+  <line x1="100" y1="30" x2="100" y2="170" stroke="#8A97A5" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+</svg>

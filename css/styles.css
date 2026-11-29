@@ -8,7 +8,7 @@
   --ink-900: #070a0e;
   --ink-800: #0b0f14;
   --ink-700: #11161d;
-  --ink-600: #171e27;
+  --ink-600: #16202b;   /* matches the inverse logo ground */
   --ink-500: #1e2732;
   --line: #29323d;
   --line-soft: #1c242e;
@@ -25,13 +25,17 @@
   --paper-ink: #10151b;
   --paper-steel: #55606e;
 
-  /* accents — signal red, taken from the shop's SM logo mark */
-  --brand: #e0202f;          /* fills: buttons, rules, hazard stripes */
-  --brand-bright: #ff4257;   /* accent text and hovers on dark surfaces */
-  --brand-hover: #c81628;    /* button hover (keeps white text >= 5:1) */
-  --brand-deep: #b0101f;     /* accent on light surfaces, pressed states */
+  /* accents — reds lifted straight from the brand files:
+     --brand       #C8102E, the red of the primary lockup (logo.svg)
+     --brand-bright, the bright red of the inverse lockup (#E14B5A) lifted
+                      one step to #E85564 so small accent text clears AA on the
+                      graphite panels; the logo files keep the exact brand value */
+  --brand: #c8102e;          /* fills: buttons, rules, hazard stripes */
+  --brand-bright: #e85564;   /* accent text and focus rings on dark surfaces */
+  --brand-hover: #a80d26;    /* button hover (keeps white text >= 5:1) */
+  --brand-deep: #9c0d24;     /* accent on light surfaces, pressed states */
   --brand-ink: #ffffff;      /* text sitting on --brand fills */
-  --brand-tint: rgba(224, 32, 47, .1);
+  --brand-tint: rgba(200, 16, 46, .1);
   --cyan: #6fd3e8;           /* drawing overlays only */
 
   /* type */
@@ -71,7 +75,7 @@ body {
 
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--brand-bright); text-decoration: none; }
-a:hover { color: #ff7a89; }
+a:hover { color: #f0727e; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--brand); color: var(--brand-ink); }
 
@@ -181,13 +185,13 @@ section { position: relative; }
   transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
-.btn:hover { background: var(--brand-hover); color: var(--brand-ink); transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(224, 32, 47, .75); }
+.btn:hover { background: var(--brand-hover); color: var(--brand-ink); transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(200, 16, 46, .7); }
 .btn:active { background: var(--brand-deep); transform: translateY(0); }
 .btn--ghost {
   background: transparent; color: var(--fog);
   border-color: var(--line);
 }
-.btn--ghost:hover { background: rgba(224, 32, 47, .14); border-color: var(--brand); color: var(--brand-bright); box-shadow: none; }
+.btn--ghost:hover { background: rgba(200, 16, 46, .14); border-color: var(--brand); color: var(--brand-bright); box-shadow: none; }
 .btn--sm { padding: .68rem 1.15rem; font-size: .9rem; letter-spacing: .1em; }
 .btn__arrow { transition: transform .25s var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(4px); }
@@ -208,16 +212,14 @@ section { position: relative; }
 }
 
 .brand { display: flex; align-items: center; gap: .8rem; margin-right: auto; }
+/* Header: inverse mark (transparent ground) beside typeset wordmark. The full
+   horizontal lockup would fall under the 220 px brand minimum at header height,
+   so the mark carries the header and the lockup appears in the footer. */
 .brand__mark {
-  width: 46px; height: 26px; flex: none;
-  display: block;
+  height: 48px; width: auto; flex: none; display: block;
   transition: transform .25s var(--ease);
 }
-.brand__mark svg { width: 100%; height: 100%; overflow: visible; }
-.brand__mark .mono-s { stroke: var(--brand); transition: stroke .25s var(--ease); }
-.brand__mark .mono-m { stroke: var(--fog); transition: stroke .25s var(--ease); }
 .brand:hover .brand__mark { transform: translateY(-1px); }
-.brand:hover .mono-s { stroke: var(--brand-bright); }
 .brand__text { display: grid; line-height: 1.05; }
 .brand__name {
   font-family: var(--f-display); font-size: 1.22rem; font-weight: 600;
@@ -320,7 +322,7 @@ section { position: relative; }
 }
 .hero__badge {
   display: inline-flex; align-items: center; gap: .75rem;
-  border: 1px solid rgba(224, 32, 47, .42);
+  border: 1px solid rgba(200, 16, 46, .42);
   background: var(--brand-tint);
   padding: .45rem .95rem;
   font-family: var(--f-mono); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
@@ -328,7 +330,7 @@ section { position: relative; }
   width: fit-content;
   margin-bottom: 1.8rem;
 }
-.hero__badge i { width: 7px; height: 7px; background: var(--brand); border-radius: 50%; box-shadow: 0 0 12px rgba(224, 32, 47, .8); }
+.hero__badge i { width: 7px; height: 7px; background: var(--brand); border-radius: 50%; box-shadow: 0 0 12px rgba(225, 75, 90, .8); }
 .hero h1 { max-width: 17ch; }
 .hero h1 em { font-style: normal; color: var(--brand); }
 .hero__lede {
@@ -417,7 +419,7 @@ section { position: relative; }
   background: var(--brand); transform: scaleX(0); transform-origin: left;
   transition: transform .45s var(--ease);
 }
-.card:hover { transform: translateY(-6px); border-color: rgba(224, 32, 47, .45); box-shadow: var(--shadow-2); }
+.card:hover { transform: translateY(-6px); border-color: rgba(200, 16, 46, .45); box-shadow: var(--shadow-2); }
 .card:hover::after { transform: scaleX(1); }
 .card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink-900); }
 .card__media img {
@@ -529,7 +531,7 @@ section { position: relative; }
   border: 1px solid var(--line-soft); background: var(--ink-700);
   transition: border-color .3s var(--ease), transform .35s var(--ease);
 }
-.work-card:hover { border-color: rgba(224, 32, 47, .5); transform: translateY(-4px); }
+.work-card:hover { border-color: rgba(200, 16, 46, .5); transform: translateY(-4px); }
 .work-card__img { aspect-ratio: 1.45; overflow: hidden; background: #06090d; }
 .work-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .work-card:hover .work-card__img img { transform: scale(1.04); }
@@ -585,7 +587,7 @@ section { position: relative; }
   transition: inset .3s var(--ease), border-color .3s var(--ease);
 }
 .embed__play:hover { background: var(--brand-hover); transform: translate(-50%, -50%) scale(1.05); }
-.embed__play:hover::before { inset: -18px; border-color: rgba(224, 32, 47, .65); }
+.embed__play:hover::before { inset: -18px; border-color: rgba(200, 16, 46, .65); }
 .embed__play svg { margin-left: 4px; }        /* optical centre for the triangle */
 .embed__chip {
   position: absolute; left: 1rem; bottom: 1rem; z-index: 2; pointer-events: none;
@@ -668,7 +670,7 @@ section { position: relative; }
 
 .notice {
   display: grid; grid-template-columns: auto 1fr; gap: 1rem;
-  border: 1px dashed rgba(224, 32, 47, .42); background: rgba(224, 32, 47, .07);
+  border: 1px dashed rgba(200, 16, 46, .42); background: rgba(200, 16, 46, .07);
   padding: 1.1rem 1.25rem; color: var(--fog-dim); font-size: .94rem;
   max-width: 78ch;
 }
@@ -749,7 +751,7 @@ section { position: relative; }
 }
 .field textarea { min-height: 148px; resize: vertical; }
 .field input:focus, .field textarea:focus, .field select:focus {
-  outline: none; border-color: var(--brand-deep); box-shadow: 0 0 0 3px rgba(224, 32, 47, .25);
+  outline: none; border-color: var(--brand-deep); box-shadow: 0 0 0 3px rgba(200, 16, 46, .25);
 }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
 .form-note { font-size: .82rem; color: var(--paper-steel); margin-top: .9rem; }
@@ -790,7 +792,16 @@ section { position: relative; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .site-footer a { color: var(--steel); font-size: .95rem; }
 .site-footer a:hover { color: var(--brand); }
-.footer-brand p { color: var(--steel-dim); font-size: .93rem; margin-top: 1rem; max-width: 34ch; }
+.footer-brand p { color: var(--steel-dim); font-size: .93rem; margin-top: 1.1rem; max-width: 34ch; }
+/* Full inverse lockup, 264px wide — above the 220px screen minimum for the
+   horizontal lockup, with clear space well over one grid cell. */
+.brand--lockup { display: block; width: fit-content; }
+.brand--lockup img {
+  width: 264px; height: auto; display: block;
+  border: 1px solid var(--line);
+  transition: border-color .25s var(--ease);
+}
+.brand--lockup:hover img { border-color: rgba(200, 16, 46, .6); }
 .footer-bottom {
   margin-top: clamp(2.4rem, 4vw, 3.4rem); padding-top: 1.5rem; border-top: 1px solid var(--line-soft);
   display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;
@@ -819,33 +830,43 @@ section { position: relative; }
 }
 
 /* ---------- Print ---------- */
+
+/* The primary lockup on its light ground is printed only — invoices, letterheads,
+   spec sheets. Declared before @media print so the print rule wins. */
+.print-brand { display: none; }
+
 @media print {
-  .site-header, .site-footer, .filters, .lightbox, .scroll-cue, .cta-band { display: none !important; }
-  body { background: #fff; color: #000; }
-}
+  .site-header, .site-footer, .filters, .lightbox, .scroll-cue, .cta-band,
+  .hero__media, .work-card__img, .map, .video, .btn, .header-scrim,
+  .hero::before, .hero::after, .band--light::before { display: none !important; }
 
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
+  /* The screen design is graphite-on-dark; printing that wastes toner and reads badly.
+     Strip every surface, then rebuild in black on white. */
   *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-    scroll-behavior: auto !important;
+    background: transparent !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #b9c1cb !important;
   }
-  html { scroll-behavior: auto; }
-  [data-reveal] { opacity: 1; transform: none; }
-}
+  body { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
 
-/* ---------- Gallery card content inside trigger button ---------- */
-.work-card__btn > span { display: block; }
-.work-card__btn > .work-card__meta { display: grid; gap: .35rem; }
-.work-card__btn .work-card__img img { width: 100%; height: 100%; }
+  /* scroll-reveal leaves un-scrolled sections at opacity 0 — never print that */
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
 
-/* ---------- Small phone/narrow screens ---------- */
-@media (max-width: 640px) {
-  .header-phone span { display: none; }
-  .header-phone { padding: .5rem .35rem; }
-  .brand__name { font-size: 1.02rem; letter-spacing: .08em; }
-  .brand__sub { font-size: .52rem; letter-spacing: .2em; }
-  .brand__mark { width: 38px; height: 22px; }
+  h1 { font-size: 30pt; }
+  h2 { font-size: 20pt; }
+  h3 { font-size: 13pt; }
+  .eyebrow { border: 1px solid #b9c1cb !important; }
+
+  .section { border-top: 1px solid #b9c1cb; padding: 16pt 0; }
+  .section-head { margin-bottom: 12pt; }
+  .card, .spec-table th, .spec-table td, .stat, .info-item, .materials span,
+  .industry, .process__step { border: 1px solid #cfd6de !important; padding: 8pt !important; }
+
+  .grid--3, .grid--2, .process__list, .industries__list, .contact__inner,
+  .capabilities__inner, .specs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  .print-brand { display: block; width: 190px; height: auto; margin: 0 0 18pt; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
 }

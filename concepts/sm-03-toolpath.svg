@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 03 · CNC toolpath: one continuous path, rapid moves dashed -->
+  <polyline points="45,45 95,45 45,97.5 95,97.5 45,150 95,150" fill="none" stroke="#C8102E" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="115,150 115,50 142.5,100 170,50 170,150" fill="none" stroke="#22303F" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="45" cy="45" r="5" fill="#C8102E"/>
+  <rect x="166" y="146" width="8" height="8" transform="rotate(45 170 150)" fill="#22303F"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 08 · Helical flute S + end-mill M -->
+  <path d="M 108,55 A 28,28 0 1 0 53,80 A 28,28 0 1 0 108,105" fill="none" stroke="#C8102E" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="108" cy="55" r="4" fill="#C8102E"/>
+  <polygon points="122,150 122,55 140,55 154.5,92 169,55 187,55 187,150 170,150 170,95 154.5,130 139,95 139,150" fill="#22303F"/>
+  <!-- cutting teeth notches -->
+  <polygon points="122,150 130,142 138,150" fill="#ffffff"/>
+  <polygon points="171,150 179,142 187,150" fill="#ffffff"/>
+</svg>

@@ -19,7 +19,10 @@ with any static server (or double-click `index.html`).
 │   └── work/               Six placeholder "working drawings" for the gallery
 ├── scripts/
 │   ├── build.sh            Assembles the deployable bundle into _site/
-│   └── check-site.py       Markup + internal link validation (gates the deploy)
+│   ├── check-site.py       Markup + internal link validation (gates the deploy)
+│   ├── make-gallery-art.py Regenerates the placeholder gallery drawings
+│   └── make-social-card.py Composes assets/img/social-card.png from logo-inverse.svg
+├── logo*.svg               Brand lockups, marks and favicons (see "Brand assets")
 ├── .github/workflows/deploy.yml   Build + publish to GitHub Pages
 └── original/               Archived copy of the previous live site (see original/ARCHIVE.md)
 ```
@@ -114,17 +117,17 @@ URL reported by Actions — update the two `canonical`/`og:url` pairs in `index.
 ## Design direction
 
 Industrial and precise rather than corporate: graphite surfaces, hairline rules, blueprint
-grids, and a single signal-red accent taken from the shop's red "SM" logo mark
-(`#e0202f`, sampled from `original/assets/img/ipage_1_0.jpg`). Condensed uppercase display
+grids, and a single red accent driven by the brand files below. Condensed uppercase display
 type sits over a neutral body face.
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `--ink-900 / -800 / -700` | `#070a0e … #11161d` | page and panel surfaces |
 | `--paper` | `#eef1f5` | light bands (capabilities, contact) |
-| `--brand` | `#e0202f` | single accent: rules, CTAs, hazard stripes, drawing dimensions |
-| `--brand-bright` | `#ff4257` | accent text and focus rings on dark surfaces |
-| `--brand-hover` / `--brand-deep` | `#c81628` / `#b0101f` | button hover / accents on light bands |
+| `--brand` | `#c8102e` | the lockup's red: fills, rules, hazard stripes, drawing dimensions |
+| `--brand-bright` | `#e85564` | accent text and focus rings on dark (the logo's `#E14B5A` lifted one step for AA) |
+| `--brand-hover` / `--brand-deep` | `#a80d26` / `#9c0d24` | button hover / accents on light bands |
+| `--ink-600` | `#16202b` | panels — the graphite ground of `logo-inverse.svg` |
 | `--f-display` | Barlow Condensed | headings, buttons, stat numbers |
 | `--f-body` | Inter | copy |
 | `--f-mono` | JetBrains Mono | micro-labels, dimensions, spec tables |
@@ -191,6 +194,39 @@ block). To create or tune one, follow the shape of the existing files — for ex
 outline in `#DCE4EE`, centre lines and dimensions in `#F2A104`, callouts in `#6FD3E8`, plus
 notes and a title block in the lower corners. They render at any size because they are vector.
 
+## Brand assets
+
+The logo system lives in the repository root and ships in the deploy bundle, so the files can
+be linked straight from email signatures or invoices (`https://…/logo.svg`).
+
+| Asset | Where it is used |
+| --- | --- |
+| `logo-mark-inverse.svg` | **Site header** (all pages), 48 px tall, paired with the typeset wordmark |
+| `logo-inverse.svg` | **Site footer**, 264 px wide; also the source of `assets/img/social-card.png` |
+| `logo.svg` | Printed output only (`@media print` shows `.print-brand` at the top of a printed page) |
+| `favicon.svg`, `favicon-16/32/48.png` | `<link rel="icon">` — SVG first, PNG sizes as fallback |
+| `apple-touch-icon.png` | `<link rel="apple-touch-icon">` |
+| `logo-stacked.svg`, `logo-mark.svg`, `logo-mark-onecolor.svg` | Not placed in the layout — signage, letterhead, engraving and one-colour print. Still published so they are one URL away |
+
+Two deliberate adaptations, both respecting the usage rules in the brand notes:
+
+* **Header.** The horizontal lockup has a 220 px screen minimum, which at header height would
+  shrink the heritage line to a few pixels. The header therefore carries the inverse *mark* at
+  48 px (its stated minimum) next to the HTML wordmark, and the full inverse lockup appears in
+  the footer at 264 px. On narrow screens the wordmark is dropped and the mark stands alone, so
+  it is never rendered below 48 px — and never small enough for the faint grid dots to mush.
+* **Footer clear space.** The lockup sits in a column with far more than one grid cell of
+  padding on every side, and a hairline `--line` border that reads as an intentional plate on
+  the `#070a0e` footer rather than a floating rectangle.
+
+Colours come from the files themselves: `--brand` is the lockup red `#C8102E`, `--ink-600` is
+the inverse ground `#16202B`, and `--brand-bright` is the inverse bright red `#E14B5A` lifted to
+`#E85564` purely so small accent text clears WCAG AA on graphite panels (the SVGs keep the exact
+brand values).
+
+The share image is generated, not hand-saved — `python scripts/make-social-card.py` re-composes
+`assets/img/social-card.png` (1200×630) from `logo-inverse.svg` whenever the logo changes.
+
 ## The shop video
 
 The clip that was embedded in the old site's hero is back, in the **Watch** band between
@@ -250,7 +286,10 @@ equipment and certifications are the usual items worth stating explicitly once c
   `original/assets/img/download.jpg`.
 * Contact map is an OpenStreetMap embed (no API key). Swap for a static image or Google embed
   if preferred.
-* `logo.svg` / `logo_preview.png` in the repository root are a separate logo exploration; the
-  header currently uses a CSS/text wordmark with the `SM` monogram so it stays crisp and
-  re-colours with the theme. To use the artwork file instead, replace `.brand__mark` and
-  `.brand__text` with an `<img src="./logo.svg" alt="Symmetric Machining Ltd." width="…">`.
+* The logo SVGs set their wordmark in Arial/Helvetica with `textLength`, so the lockup keeps
+  its exact width on every machine, but the letterforms follow whatever nearest sans the visitor
+  has installed. If the wordmark must be pixel-identical everywhere, convert its text to outlines
+  in the source files and the site picks that up with no markup change.
+* `logo_preview.png`, `logo-*-preview.png`, `concepts_sheet*.png` and `logo_system_sheet.png` are
+  internal review sheets. They stay out of the deploy bundle (the build copies brand files by
+  name) and can be deleted from the repo whenever you like.
